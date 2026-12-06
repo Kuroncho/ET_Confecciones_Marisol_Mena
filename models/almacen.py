@@ -150,20 +150,23 @@ class Almacen:
         self._gestor.guardar(nombre, [obj.a_dict() for obj in datos_defecto])
         return datos_defecto
 
-    def guardar(self, nombre: str) -> None:
+    def guardar(self, *nombres: str) -> None:
         """
-        Persiste los cambios de la colección indicada en MySQL y/o JSON.
-        nombre puede ser: 'prendas', 'clientes', 'usuarios' o 'ventas'.
+        Persiste los cambios de una o más colecciones en MySQL y/o JSON.
+        Cada nombre puede ser: 'prendas', 'clientes', 'usuarios' o 'ventas'.
+        Si se pasan varias, en MySQL se guardan juntas en UNA sola transacción (HU17):
+        por ejemplo guardar("prendas", "ventas") deja el stock y la venta guardados, o ninguno de los dos.
         """
         # Con MySQL activo, la base de datos es la única fuente de verdad: el JSON no se toca.
         guardado_en_bd = False
         if self._conexion is not None:
-            guardado_en_bd = self._guardar_en_bd(nombre)
+            guardado_en_bd = self._guardar_en_bd(nombres)
 
         # El JSON solo se usa cuando no hay MySQL o cuando MySQL falló al guardar (respaldo de emergencia).
         if self._gestor is not None and not guardado_en_bd:
-            coleccion = getattr(self, nombre, [])
-            self._gestor.guardar(nombre, [obj.a_dict() for obj in coleccion])
+            for nombre in nombres:
+                coleccion = getattr(self, nombre, [])
+                self._gestor.guardar(nombre, [obj.a_dict() for obj in coleccion])
 
     # --- Intentos fallidos de inicio de sesión (HU16) ---
 
@@ -188,73 +191,64 @@ class Almacen:
             except ErrorBaseDatos as error:
                 self.avisos.append(str(error))
 
-    def _guardar_en_bd(self, nombre: str) -> bool:
-        """Aplica las consultas SQL de actualización en MySQL según la colección modificada.
-        Devuelve True si se guardó, y False si MySQL falló (entonces guardar() usa el JSON de emergencia)."""
+    def _guardar_en_bd(self, nombres: tuple[str, ...]) -> bool:
+        """Aplica las consultas SQL de actualización en MySQL para las colecciones indicadas, todas en UNA transacción.
+        Devuelve True si se guardó todo, y False si MySQL falló: en ese caso no queda guardado nada
+        (rollback) y guardar() usa el JSON de emergencia."""
         try:
             with self._conexion.transaccion() as cursor:
-                if nombre == "prendas":
-                    # Obtener códigos actuales en base de datos para saber cuáles agregar o actualizar
-                    codigos_bd = {
-                        fila["codigo"]
-                        for fila in self._conexion.consultar("SELECT codigo FROM prendas")
-                    }
-                    codigos_memoria = {p.codigo for p in self.prendas}
+                # Todas las colecciones van dentro del mismo bloque 'with': si una falla, se deshacen todas.
+                for nombre in nombres:
+                    if nombre == "prendas":
+                        # Obtener códigos actuales en base de datos para saber cuáles agregar o actualizar
+                        codigos_bd = self._leer_columna(cursor, "SELECT codigo FROM prendas", "codigo")
+                        codigos_memoria = {p.codigo for p in self.prendas}
 
-                    # Eliminar las prendas que se hayan borrado
-                    for codigo_eliminar in codigos_bd - codigos_memoria:
-                        self.repo_prendas.eliminar(cursor, codigo_eliminar)
+                        # Eliminar las prendas que se hayan borrado
+                        for codigo_eliminar in codigos_bd - codigos_memoria:
+                            self.repo_prendas.eliminar(cursor, codigo_eliminar)
 
-                    # Insertar o actualizar stock y precios de las prendas en memoria
-                    for prenda in self.prendas:
-                        if prenda.codigo in codigos_bd:
-                            self.repo_prendas.actualizar_stock(cursor, prenda.codigo, prenda.stock)
-                            self.repo_prendas.actualizar_precio(cursor, prenda.codigo, prenda.precio_base)
-                        else:
-                            self.repo_prendas.insertar(cursor, prenda)
+                        # Insertar o actualizar stock y precios de las prendas en memoria
+                        for prenda in self.prendas:
+                            if prenda.codigo in codigos_bd:
+                                self.repo_prendas.actualizar_stock(cursor, prenda.codigo, prenda.stock)
+                                self.repo_prendas.actualizar_precio(cursor, prenda.codigo, prenda.precio_base)
+                            else:
+                                self.repo_prendas.insertar(cursor, prenda)
 
-                elif nombre == "clientes":
-                    ruts_bd = {
-                        fila["rut"]
-                        for fila in self._conexion.consultar("SELECT rut FROM clientes")
-                    }
-                    ruts_memoria = {c.rut for c in self.clientes}
+                    elif nombre == "clientes":
+                        ruts_bd = self._leer_columna(cursor, "SELECT rut FROM clientes", "rut")
+                        ruts_memoria = {c.rut for c in self.clientes}
 
-                    for rut_eliminar in ruts_bd - ruts_memoria:
-                        self.repo_clientes.eliminar(cursor, rut_eliminar)
+                        for rut_eliminar in ruts_bd - ruts_memoria:
+                            self.repo_clientes.eliminar(cursor, rut_eliminar)
 
-                    for cliente in self.clientes:
-                        if cliente.rut in ruts_bd:
-                            self.repo_clientes.actualizar(cursor, cliente)
-                        else:
-                            self.repo_clientes.insertar(cursor, cliente)
+                        for cliente in self.clientes:
+                            if cliente.rut in ruts_bd:
+                                self.repo_clientes.actualizar(cursor, cliente)
+                            else:
+                                self.repo_clientes.insertar(cursor, cliente)
 
-                elif nombre == "usuarios":
-                    usuarios_bd = {
-                        fila["usuario"]
-                        for fila in self._conexion.consultar("SELECT usuario FROM usuarios")
-                    }
-                    usuarios_memoria = {u.usuario for u in self.usuarios}
+                    elif nombre == "usuarios":
+                        usuarios_bd = self._leer_columna(cursor, "SELECT usuario FROM usuarios", "usuario")
+                        usuarios_memoria = {u.usuario for u in self.usuarios}
 
-                    for usuario_eliminar in usuarios_bd - usuarios_memoria:
-                        self.repo_usuarios.eliminar(cursor, usuario_eliminar)
+                        for usuario_eliminar in usuarios_bd - usuarios_memoria:
+                            self.repo_usuarios.eliminar(cursor, usuario_eliminar)
 
-                    for usuario in self.usuarios:
-                        if usuario.usuario in usuarios_bd:
-                            self.repo_usuarios.actualizar_clave(cursor, usuario)
-                        else:
-                            self.repo_usuarios.insertar(cursor, usuario)
+                        for usuario in self.usuarios:
+                            if usuario.usuario in usuarios_bd:
+                                self.repo_usuarios.actualizar_clave(cursor, usuario)
+                            else:
+                                self.repo_usuarios.insertar(cursor, usuario)
 
-                elif nombre == "ventas":
-                    folios_bd = {
-                        fila["folio"]
-                        for fila in self._conexion.consultar("SELECT folio FROM ventas")
-                    }
-                    for venta in self.ventas:
-                        if venta.folio in folios_bd:
-                            self.repo_ventas.actualizar_estado(cursor, venta.folio, venta.estado)
-                        else:
-                            self.repo_ventas.insertar(cursor, venta)
+                    elif nombre == "ventas":
+                        folios_bd = self._leer_columna(cursor, "SELECT folio FROM ventas", "folio")
+                        for venta in self.ventas:
+                            if venta.folio in folios_bd:
+                                self.repo_ventas.actualizar_estado(cursor, venta.folio, venta.estado)
+                            else:
+                                self.repo_ventas.insertar(cursor, venta)
 
             return True
 
@@ -262,6 +256,14 @@ class Almacen:
             # Si MySQL falla, se anota el aviso para que la interfaz gráfica pueda alertar al usuario
             self.avisos.append(str(error))
             return False
+
+    # Lee una columna usando el cursor de la transacción en curso.
+    # No se usa conexion.consultar() aquí porque abre y confirma (commit) su propia transacción,
+    # y eso dejaría guardada a medias la transacción que está en curso.
+    @staticmethod
+    def _leer_columna(cursor, sql: str, campo: str) -> set:
+        cursor.execute(sql)
+        return {fila[campo] for fila in cursor.fetchall()}
 
     # --- Búsquedas en memoria ---
     def buscar_prenda(self, codigo: str) -> Prenda | None:

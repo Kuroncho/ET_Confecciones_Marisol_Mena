@@ -304,6 +304,16 @@ class TestRespaldoJson(unittest.TestCase):
         almacen.guardar("prendas")
         self.assertTrue((self.carpeta / "prendas.json").exists())
 
+    def test_si_mysql_falla_al_guardar_varias_se_respaldan_todas(self):
+        from models.almacen import Almacen
+        conexion = ConexionBD({**config_pruebas(), "puerto": 1})  # servidor inalcanzable
+        almacen = Almacen(gestor=self.gestor, conexion=conexion)
+        for nombre in ("prendas", "ventas"):
+            (self.carpeta / f"{nombre}.json").unlink(missing_ok=True)
+        almacen.guardar("prendas", "ventas")
+        self.assertTrue((self.carpeta / "prendas.json").exists())
+        self.assertTrue((self.carpeta / "ventas.json").exists())
+
     @unittest.skipUnless(MYSQL_DISPONIBLE, "MySQL no está disponible")
     def test_con_mysql_no_se_escribe_el_json(self):
         from models.almacen import Almacen
@@ -311,6 +321,53 @@ class TestRespaldoJson(unittest.TestCase):
         for nombre in ("prendas", "clientes", "usuarios", "ventas"):
             almacen.guardar(nombre)
         self.assertEqual(list(self.carpeta.glob("*.json")), [])
+
+
+@unittest.skipUnless(MYSQL_DISPONIBLE, "MySQL no está disponible")
+class TestVentaAtomica(unittest.TestCase):
+    """HU17: al cobrar, el stock nuevo, la venta y su detalle se guardan juntos en una sola transacción."""
+
+    def setUp(self):
+        from controllers import Controladores
+        from models.almacen import Almacen
+        self.conexion = conexion_limpia()
+        # Con la base vacía, el almacén la llena con los datos iniciales (prendas, clientes y usuarios).
+        self.almacen = Almacen(conexion=self.conexion)
+        self.ctrl = Controladores(self.almacen)
+        self.cliente = self.almacen.clientes[0]
+
+    # Arma y cobra una venta de 2 unidades de EST-001 en efectivo.
+    def cobrar(self):
+        from models.pago import Efectivo
+        venta = self.ctrl.ventas.nueva_venta(self.almacen.buscar_usuario("carlos"))
+        self.ctrl.ventas.asignar_cliente(venta, self.cliente.rut)
+        self.ctrl.ventas.agregar_prenda(venta, "EST-001", "2")
+        self.ctrl.ventas.registrar_venta(venta, Efectivo(1000000))
+
+    # Lee el stock directamente desde MySQL, no desde la memoria del programa.
+    def stock_en_bd(self, codigo="EST-001") -> int:
+        return self.conexion.consultar("SELECT stock FROM prendas WHERE codigo = %s", (codigo,))[0]["stock"]
+
+    def cantidad_de_ventas_en_bd(self) -> int:
+        return self.conexion.consultar("SELECT COUNT(*) AS n FROM ventas")[0]["n"]
+
+    def test_venta_exitosa_guarda_stock_y_venta(self):
+        stock_inicial = self.stock_en_bd()
+        self.cobrar()
+        self.assertEqual(self.stock_en_bd(), stock_inicial - 2)
+        self.assertEqual(self.cantidad_de_ventas_en_bd(), 1)
+
+    def test_si_la_venta_falla_el_stock_no_cambia(self):
+        stock_inicial = self.stock_en_bd()
+        # Se borra el cliente solo en MySQL: la clave foránea hará fallar el INSERT de la venta.
+        with self.conexion.transaccion() as cursor:
+            cursor.execute("DELETE FROM clientes WHERE rut = %s", (self.cliente.rut,))
+        self.cobrar()
+        # Todo o nada: como la venta no se pudo guardar, el descuento de stock también se deshizo.
+        self.assertEqual(self.stock_en_bd(), stock_inicial)
+        self.assertEqual(self.cantidad_de_ventas_en_bd(), 0)
+        # El problema queda anotado para que la pantalla avise.
+        self.assertTrue(self.almacen.avisos)
 
 
 if __name__ == "__main__":

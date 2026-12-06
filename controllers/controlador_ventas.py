@@ -122,9 +122,9 @@ class ControladorVentas:
         # Paso 5: la venta pasa a PAGADA y se agrega a la lista.
         venta.marcar_pagada(folio, medio_pago.obtener_nombre(), comprobante)
         self._almacen.ventas.append(venta)
-        # Paso 6: se guardan en JSON el stock nuevo y la venta.
-        self._almacen.guardar("prendas")
-        self._almacen.guardar("ventas")
+        # Paso 6: se guardan juntos el stock nuevo y la venta (HU17). En MySQL van en UNA transacción:
+        # se guarda todo o no se guarda nada, así el stock nunca queda descontado sin su venta.
+        self._almacen.guardar("prendas", "ventas")
 
     # --- Después del cobro ---
     # Marca la venta como entregada (el modelo exige que esté pagada).
@@ -139,5 +139,5 @@ class ControladorVentas:
         venta.marcar_cancelada()
         for detalle in venta.detalles:
             self._almacen.buscar_prenda(detalle.codigo).reponer_stock(detalle.cantidad)
-        self._almacen.guardar("prendas")
-        self._almacen.guardar("ventas")
+        # El stock repuesto y el estado CANCELADA se guardan juntos, igual que al cobrar (HU17).
+        self._almacen.guardar("prendas", "ventas")
