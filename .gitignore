@@ -16,3 +16,5 @@ video/
 # Entorno virtual de Python y configuración local de MySQL (puede tener una contraseña).
 .venv/
 config_bd.local.ini
+bd/workbench_setup.sql
+main.py
