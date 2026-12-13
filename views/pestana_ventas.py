@@ -85,6 +85,8 @@ CATEGORIAS_TIENDA = [
 class PestanaVentas(tk.Frame):
     """Arma la vitrina de tienda y la pantalla de ventas manteniendo intactos los controladores."""
 
+    TAMANO_PAGINA = 24
+
     def __init__(self, padre, controladores, empleado, var_busqueda=None, al_actualizar_carrito=None):
         super().__init__(padre, bg=colores.BG_VENTANA, padx=14, pady=10)
         self.ctrl = controladores.ventas
@@ -95,40 +97,56 @@ class PestanaVentas(tk.Frame):
         self.lista_clientes = []
         self.lista_prendas = []
 
-        # Estado visual de filtros
+        # Estado visual de filtros, paginación y pool reutilizable de tarjetas
         self.categoria_activa = None
         self.var_busqueda = var_busqueda if var_busqueda is not None else tk.StringVar()
         self.al_actualizar_carrito = al_actualizar_carrito
         self._tarjetas_cat = {}
         self._banner_ref = None
+        self._limite_mostrado = self.TAMANO_PAGINA
+        self._filtradas_actuales = []
+        self._pool_tarjetas = []
+        self._carga_pendiente = False
+        self._scrollregion_pendiente = False
+        self._ultimo_ancho_canvas = 0
+        self._ultimo_filtro = None
 
         # Contenedor principal: Vitrina scrollable (Izquierda) + Carrito y Cobro (Derecha)
         izquierda_wrap = tk.Frame(self, bg=colores.BG_VENTANA)
         izquierda_wrap.pack(side="left", fill="both", expand=True, padx=(0, 12))
 
-        self.canvas_vitrina = tk.Canvas(izquierda_wrap, bg=colores.BG_VENTANA, highlightthickness=0, bd=0)
-        scroll_v = ttk.Scrollbar(izquierda_wrap, orient="vertical", command=self.canvas_vitrina.yview)
-        self.canvas_vitrina.configure(yscrollcommand=scroll_v.set)
+        self.canvas_vitrina = tk.Canvas(
+            izquierda_wrap,
+            bg=colores.BG_VENTANA,
+            highlightthickness=0,
+            bd=0,
+            yscrollincrement=4,
+        )
+        self.scroll_v = ttk.Scrollbar(izquierda_wrap, orient="vertical", command=self.canvas_vitrina.yview)
+        self.canvas_vitrina.configure(yscrollcommand=self._al_desplazar)
 
-        scroll_v.pack(side="right", fill="y")
+        self.scroll_v.pack(side="right", fill="y")
         self.canvas_vitrina.pack(side="left", fill="both", expand=True)
 
         self.frame_vitrina = tk.Frame(self.canvas_vitrina, bg=colores.BG_VENTANA)
         self._canvas_win = self.canvas_vitrina.create_window((0, 0), window=self.frame_vitrina, anchor="nw")
-        self.frame_vitrina.bind(
-            "<Configure>",
-            lambda e: self.canvas_vitrina.configure(scrollregion=self.canvas_vitrina.bbox("all")),
-        )
-        self.canvas_vitrina.bind(
-            "<Configure>",
-            lambda e: self.canvas_vitrina.itemconfigure(self._canvas_win, width=e.width),
-        )
+        self.frame_vitrina.bind("<Configure>", lambda e: self._programar_scrollregion())
+        self.canvas_vitrina.bind("<Configure>", self._al_redimensionar_canvas)
 
         def _on_wheel(event):
-            self.canvas_vitrina.yview_scroll(int(-1 * (event.delta / 120)), "units")
+            if not self.canvas_vitrina.winfo_exists():
+                return
+            delta = event.delta
+            if delta == 0:
+                return
+            pasos = int(round(-delta / 12))
+            if pasos == 0:
+                pasos = -1 if delta > 0 else 1
+            self.canvas_vitrina.yview_scroll(pasos, "units")
 
         self.canvas_vitrina.bind("<Enter>", lambda e: self.canvas_vitrina.bind_all("<MouseWheel>", _on_wheel))
         self.canvas_vitrina.bind("<Leave>", lambda e: self.canvas_vitrina.unbind_all("<MouseWheel>"))
+        self.bind("<Destroy>", lambda e: self.canvas_vitrina.unbind_all("<MouseWheel>") if e.widget is self else None)
 
         # Columna Derecha: Carrito + Medio de Pago + Totales (siempre visible)
         derecha = tk.Frame(self, bg=colores.BG_VENTANA, width=410)
@@ -246,6 +264,44 @@ class PestanaVentas(tk.Frame):
 
         self.var_busqueda.trace_add("write", lambda *_: self._renderizar_tarjetas())
         self.refrescar()
+
+    def _programar_scrollregion(self):
+        """Agrupa actualizaciones de scrollregion para evitar recálculos continuos al renderizar."""
+        if not self._scrollregion_pendiente:
+            self._scrollregion_pendiente = True
+            self.after_idle(self._actualizar_scrollregion)
+
+    def _actualizar_scrollregion(self):
+        self._scrollregion_pendiente = False
+        if self.canvas_vitrina.winfo_exists():
+            self.canvas_vitrina.configure(scrollregion=self.canvas_vitrina.bbox("all"))
+
+    def _al_redimensionar_canvas(self, evento):
+        if evento.width != self._ultimo_ancho_canvas:
+            self._ultimo_ancho_canvas = evento.width
+            self.canvas_vitrina.itemconfigure(self._canvas_win, width=evento.width)
+
+    def _al_desplazar(self, primero, ultimo):
+        """Actualiza la barra de desplazamiento y carga el siguiente bloque al acercarse al final."""
+        self.scroll_v.set(primero, ultimo)
+        try:
+            if (
+                float(primero) > 0.0
+                and float(ultimo) >= 0.88
+                and self._limite_mostrado < len(self._filtradas_actuales)
+                and not self._carga_pendiente
+            ):
+                self._carga_pendiente = True
+                self.after_idle(self._cargar_mas_prendas)
+        except ValueError:
+            pass
+
+    def _cargar_mas_prendas(self):
+        """Incrementa el límite visible en bloques de TAMANO_PAGINA sin recrear tarjetas existentes."""
+        self._carga_pendiente = False
+        if self._limite_mostrado < len(self._filtradas_actuales):
+            self._limite_mostrado += self.TAMANO_PAGINA
+            self._renderizar_tarjetas()
 
     def desplazar_a(self, fraccion: float):
         """Desplaza el scroll vertical de la vitrina."""
@@ -471,6 +527,36 @@ class PestanaVentas(tk.Frame):
 
         self.frame_grilla_prendas = tk.Frame(sec, bg=colores.BG_SECCION_PRODUCTOS)
         self.frame_grilla_prendas.pack(fill="x")
+        for c in range(3):
+            self.frame_grilla_prendas.columnconfigure(c, weight=1, uniform="prendacard")
+
+        self.box_sin_resultados = tk.Frame(self.frame_grilla_prendas, bg=colores.BG_TARJETA, pady=22, padx=16)
+        tk.Label(
+            self.box_sin_resultados,
+            text="No hay prendas en esta vista con el filtro actual.",
+            font=FUENTE_NEGRILLA,
+            fg=colores.TEXTO_MUTED,
+            bg=colores.BG_TARJETA,
+        ).pack()
+
+        self.frame_paginacion = tk.Frame(sec, bg=colores.BG_SECCION_PRODUCTOS)
+        self.btn_cargar_mas = tk.Button(
+            self.frame_paginacion,
+            text="Cargar más prendas",
+            font=FUENTE_BOTON,
+            bg=colores.BTN_AZUL_BG,
+            fg=colores.BTN_AZUL_FG,
+            activebackground=colores.BTN_AZUL_HOVER,
+            activeforeground=colores.BTN_AZUL_FG,
+            relief="flat",
+            padx=18,
+            pady=6,
+            cursor="hand2",
+            command=self._cargar_mas_prendas,
+        )
+        self.btn_cargar_mas.pack(pady=(8, 2))
+        self.btn_cargar_mas.bind("<Enter>", lambda e: self.btn_cargar_mas.configure(bg=colores.BTN_AZUL_HOVER))
+        self.btn_cargar_mas.bind("<Leave>", lambda e: self.btn_cargar_mas.configure(bg=colores.BTN_AZUL_BG))
 
     def _construir_selector_rapido(self, parent):
         """Mantiene los controles directos de cliente, prenda y cantidad intactos."""
@@ -494,14 +580,195 @@ class PestanaVentas(tk.Frame):
         self.txt_cantidad.pack(side="left", padx=8)
         crear_boton(fila, "Agregar al carro", self.agregar, "VERDE").pack(side="right")
 
+    def _crear_tarjeta_pool(self) -> dict:
+        """Crea una tarjeta de producto reutilizable para el pool visual."""
+        card = tk.Frame(
+            self.frame_grilla_prendas,
+            bg=colores.BG_TARJETA,
+            padx=10,
+            pady=8,
+            highlightbackground=colores.BORDE_TARJETA,
+            highlightthickness=1,
+        )
+
+        img_box = tk.Frame(card, bg="#F6F4F5", height=118)
+        img_box.pack(fill="x")
+        img_box.pack_propagate(False)
+
+        lbl_img = tk.Label(img_box, bg="#F6F4F5", bd=0, cursor="hand2")
+        lbl_img.place(relx=0.5, rely=0.5, anchor="center")
+
+        lbl_badge_tipo = tk.Label(
+            img_box,
+            text="",
+            font=("Segoe UI", 7, "bold"),
+            bg=colores.ACCENT_PINK,
+            fg="#FFFFFF",
+            padx=6,
+            pady=1,
+        )
+
+        lbl_badge_stock = tk.Label(
+            img_box,
+            text="",
+            font=("Segoe UI", 7, "bold"),
+            padx=6,
+            pady=1,
+            highlightbackground=colores.BORDE_SUAVE,
+            highlightthickness=1,
+        )
+        lbl_badge_stock.place(relx=1.0, x=-6, y=6, anchor="ne")
+
+        lbl_nom = tk.Label(
+            card,
+            text="",
+            font=FUENTE_NEGRILLA,
+            fg=colores.TEXTO_TITULO,
+            bg=colores.BG_TARJETA,
+            anchor="w",
+            justify="left",
+            wraplength=195,
+            height=2,
+            cursor="hand2",
+        )
+        lbl_nom.pack(fill="x", pady=(6, 2))
+
+        lbl_detalle = tk.Label(
+            card,
+            text="",
+            font=("Segoe UI", 8),
+            fg=colores.TEXTO_MUTED,
+            bg=colores.BG_TARJETA,
+            anchor="w",
+            wraplength=195,
+        )
+        lbl_detalle.pack(fill="x", pady=(0, 6))
+
+        pie = tk.Frame(card, bg=colores.BG_TARJETA)
+        pie.pack(fill="x", side="bottom")
+
+        lbl_precio = tk.Label(
+            pie,
+            text="",
+            font=("Segoe UI", 10, "bold"),
+            fg=colores.TEXTO_TITULO,
+            bg=colores.BG_TARJETA,
+        )
+        lbl_precio.pack(side="left")
+
+        slot = {
+            "card": card,
+            "lbl_img": lbl_img,
+            "lbl_badge_tipo": lbl_badge_tipo,
+            "lbl_badge_stock": lbl_badge_stock,
+            "lbl_nom": lbl_nom,
+            "lbl_detalle": lbl_detalle,
+            "lbl_precio": lbl_precio,
+            "btn_add": None,
+            "idx_lista": -1,
+            "sin_stock": False,
+            "ultimo_estado": None,
+        }
+
+        btn_add = tk.Button(
+            pie,
+            text="+ Agregar",
+            font=("Segoe UI", 8, "bold"),
+            bg=colores.ACCENT_PINK,
+            fg="#FFFFFF",
+            activebackground=colores.ACCENT_PINK_HOVER,
+            activeforeground="#FFFFFF",
+            relief="flat",
+            padx=10,
+            pady=4,
+            cursor="hand2",
+            command=lambda s=slot: self._agregar_desde_tarjeta(s["idx_lista"]),
+        )
+        btn_add.pack(side="right")
+        slot["btn_add"] = btn_add
+
+        btn_add.bind(
+            "<Enter>",
+            lambda e, s=slot: s["btn_add"].configure(bg=colores.ACCENT_PINK_HOVER) if not s["sin_stock"] else None,
+        )
+        btn_add.bind(
+            "<Leave>",
+            lambda e, s=slot: s["btn_add"].configure(bg=colores.ACCENT_PINK) if not s["sin_stock"] else None,
+        )
+
+        for w_sel in (lbl_img, lbl_nom):
+            w_sel.bind(
+                "<Button-1>",
+                lambda e, s=slot: self.cmb_prenda.current(s["idx_lista"]) if s["idx_lista"] >= 0 else None,
+            )
+
+        card.bind("<Enter>", lambda e, c=card: c.configure(highlightbackground=colores.ACCENT_PINK))
+        card.bind("<Leave>", lambda e, c=card: c.configure(highlightbackground=colores.BORDE_TARJETA))
+
+        return slot
+
+    def _actualizar_tarjeta(self, slot: dict, pos: int, idx_lista: int, prenda):
+        """Actualiza los datos de una tarjeta reutilizada del pool."""
+        fila = pos // 3
+        col = pos % 3
+        card = slot["card"]
+        info_grid = card.grid_info()
+        if not info_grid or int(info_grid.get("row", -1)) != fila or int(info_grid.get("column", -1)) != col:
+            card.grid(row=fila, column=col, padx=5, pady=5, sticky="nsew")
+
+        disp = prenda.stock - self.venta.cantidad_de(prenda.codigo)
+        sin_stock = disp <= 0
+        precio = prenda.calcular_precio_final()
+        tipo = prenda.obtener_tipo()
+        estado = (prenda.codigo, prenda.descripcion, prenda.detalle(), precio, disp, tipo, idx_lista)
+
+        if slot["ultimo_estado"] == estado:
+            return
+
+        slot["idx_lista"] = idx_lista
+        slot["sin_stock"] = sin_stock
+        slot["ultimo_estado"] = estado
+
+        foto = cargar_imagen_prenda(prenda, 120, 110, "#F6F4F5")
+        if foto:
+            slot["lbl_img"].configure(image=foto, text="")
+        else:
+            slot["lbl_img"].configure(image="", text="👕", font=("Segoe UI", 28))
+
+        if tipo == "Térmica" or disp >= 15:
+            slot["lbl_badge_tipo"].configure(text="HOT" if disp >= 15 else "TÉRMICA")
+            slot["lbl_badge_tipo"].place(x=6, y=6)
+        else:
+            slot["lbl_badge_tipo"].place_forget()
+
+        slot["lbl_badge_stock"].configure(
+            text="Agotado" if sin_stock else f"Disp.: {disp}",
+            bg=colores.BTN_ROSA_BG if sin_stock else "#FFFFFF",
+            fg=colores.BTN_ROSA_FG if sin_stock else colores.TEXTO_CUERPO,
+        )
+
+        slot["lbl_nom"].configure(text=prenda.descripcion)
+        slot["lbl_detalle"].configure(text=f"{prenda.codigo} • {prenda.detalle()}")
+        slot["lbl_precio"].configure(text=formato_clp(precio))
+
+        slot["btn_add"].configure(
+            text="+ Agregar" if not sin_stock else "Agotado",
+            bg=colores.ACCENT_PINK if not sin_stock else colores.BG_PANEL_SUAVE,
+            fg="#FFFFFF" if not sin_stock else colores.TEXTO_MUTED,
+            cursor="hand2" if not sin_stock else "arrow",
+            state="normal" if not sin_stock else "disabled",
+        )
+
     def _renderizar_tarjetas(self):
         if not hasattr(self, "frame_grilla_prendas"):
             return
 
-        for hijo in self.frame_grilla_prendas.winfo_children():
-            hijo.destroy()
-
         termino = self.var_busqueda.get().strip().lower()
+        filtro_actual = (self.categoria_activa, termino)
+        if filtro_actual != self._ultimo_filtro:
+            self._limite_mostrado = self.TAMANO_PAGINA
+            self._ultimo_filtro = filtro_actual
+
         filtradas = []
         for idx, p in enumerate(self.lista_prendas):
             cat_p = obtener_categoria_visual(p)
@@ -514,136 +781,43 @@ class PestanaVentas(tk.Frame):
                     continue
             filtradas.append((idx, p))
 
+        self._filtradas_actuales = filtradas
+        visibles = filtradas[: self._limite_mostrado]
+
         titulo = f"Catálogo • {self.categoria_activa}" if self.categoria_activa else "Catálogo de Prendas"
         self.lbl_titulo_cat.config(text=titulo)
-        self.lbl_conteo_cat.config(text=f"{len(filtradas)} prendas")
+        if len(visibles) < len(filtradas):
+            self.lbl_conteo_cat.config(text=f"Mostrando {len(visibles)} de {len(filtradas)} prendas")
+        else:
+            self.lbl_conteo_cat.config(text=f"{len(filtradas)} prendas")
 
         if not filtradas:
-            box = tk.Frame(self.frame_grilla_prendas, bg=colores.BG_TARJETA, pady=22, padx=16)
-            box.pack(fill="x")
-            tk.Label(
-                box,
-                text="No hay prendas en esta vista con el filtro actual.",
-                font=FUENTE_NEGRILLA,
-                fg=colores.TEXTO_MUTED,
-                bg=colores.BG_TARJETA,
-            ).pack()
+            for slot in self._pool_tarjetas:
+                slot["card"].grid_remove()
+            self.box_sin_resultados.grid(row=0, column=0, columnspan=3, sticky="ew")
+            self.frame_paginacion.pack_forget()
+            self._programar_scrollregion()
             return
 
-        columnas = 3
-        for c in range(columnas):
-            self.frame_grilla_prendas.columnconfigure(c, weight=1, uniform="prendacard")
+        self.box_sin_resultados.grid_remove()
 
-        for pos, (idx_lista, p) in enumerate(filtradas):
-            fila = pos // columnas
-            col = pos % columnas
+        for pos, (idx_lista, p) in enumerate(visibles):
+            if pos >= len(self._pool_tarjetas):
+                self._pool_tarjetas.append(self._crear_tarjeta_pool())
+            self._actualizar_tarjeta(self._pool_tarjetas[pos], pos, idx_lista, p)
 
-            card = tk.Frame(
-                self.frame_grilla_prendas,
-                bg=colores.BG_TARJETA,
-                padx=10,
-                pady=10,
-                highlightbackground=colores.BORDE_TARJETA,
-                highlightthickness=1,
-            )
-            card.grid(row=fila, column=col, padx=5, pady=5, sticky="nsew")
+        for slot in self._pool_tarjetas[len(visibles):]:
+            slot["card"].grid_remove()
 
-            img_box = tk.Frame(card, bg="#F6F4F5", height=148)
-            img_box.pack(fill="x")
-            img_box.pack_propagate(False)
+        restantes = len(filtradas) - len(visibles)
+        if restantes > 0:
+            siguiente = min(self.TAMANO_PAGINA, restantes)
+            self.btn_cargar_mas.configure(text=f"Cargar {siguiente} más (quedan {restantes})")
+            self.frame_paginacion.pack(fill="x")
+        else:
+            self.frame_paginacion.pack_forget()
 
-            foto = cargar_imagen_prenda(p, 156, 142, colores.BG_TARJETA)
-            if foto:
-                lbl_img = tk.Label(img_box, image=foto, bg="#F6F4F5", bd=0, cursor="hand2")
-            else:
-                lbl_img = tk.Label(img_box, text="👕", font=("Segoe UI", 34), bg="#F6F4F5", cursor="hand2")
-            lbl_img.place(relx=0.5, rely=0.5, anchor="center")
-
-            disp = p.stock - self.venta.cantidad_de(p.codigo)
-            if p.obtener_tipo() == "Térmica" or disp >= 15:
-                tk.Label(
-                    img_box,
-                    text="HOT" if disp >= 15 else "TÉRMICA",
-                    font=("Segoe UI", 7, "bold"),
-                    bg=colores.ACCENT_PINK,
-                    fg="#FFFFFF",
-                    padx=6,
-                    pady=1,
-                ).place(x=6, y=6)
-
-            sin_stock = disp <= 0
-            tk.Label(
-                img_box,
-                text="Agotado" if sin_stock else f"Disp.: {disp}",
-                font=("Segoe UI", 7, "bold"),
-                bg=colores.BTN_ROSA_BG if sin_stock else "#FFFFFF",
-                fg=colores.BTN_ROSA_FG if sin_stock else colores.TEXTO_CUERPO,
-                padx=6,
-                pady=1,
-                highlightbackground=colores.BORDE_SUAVE,
-                highlightthickness=1,
-            ).place(relx=1.0, x=-6, y=6, anchor="ne")
-
-            lbl_nom = tk.Label(
-                card,
-                text=p.descripcion,
-                font=FUENTE_NEGRILLA,
-                fg=colores.TEXTO_TITULO,
-                bg=colores.BG_TARJETA,
-                anchor="w",
-                justify="left",
-                wraplength=195,
-                height=2,
-                cursor="hand2",
-            )
-            lbl_nom.pack(fill="x", pady=(8, 2))
-
-            tk.Label(
-                card,
-                text=f"{p.codigo} • {p.detalle()}",
-                font=("Segoe UI", 8),
-                fg=colores.TEXTO_MUTED,
-                bg=colores.BG_TARJETA,
-                anchor="w",
-                wraplength=195,
-            ).pack(fill="x", pady=(0, 8))
-
-            pie = tk.Frame(card, bg=colores.BG_TARJETA)
-            pie.pack(fill="x", side="bottom")
-
-            tk.Label(
-                pie,
-                text=formato_clp(p.calcular_precio_final()),
-                font=("Segoe UI", 10, "bold"),
-                fg=colores.TEXTO_TITULO,
-                bg=colores.BG_TARJETA,
-            ).pack(side="left")
-
-            btn_add = tk.Button(
-                pie,
-                text="+ Agregar" if not sin_stock else "Agotado",
-                font=("Segoe UI", 8, "bold"),
-                bg=colores.ACCENT_PINK if not sin_stock else colores.BG_PANEL_SUAVE,
-                fg="#FFFFFF" if not sin_stock else colores.TEXTO_MUTED,
-                activebackground=colores.ACCENT_PINK_HOVER,
-                activeforeground="#FFFFFF",
-                relief="flat",
-                padx=10,
-                pady=4,
-                cursor="hand2" if not sin_stock else "arrow",
-                state="normal" if not sin_stock else "disabled",
-                command=lambda i=idx_lista: self._agregar_desde_tarjeta(i),
-            )
-            btn_add.pack(side="right")
-            if not sin_stock:
-                btn_add.bind("<Enter>", lambda e, b=btn_add: b.configure(bg=colores.ACCENT_PINK_HOVER))
-                btn_add.bind("<Leave>", lambda e, b=btn_add: b.configure(bg=colores.ACCENT_PINK))
-
-            for w_sel in (lbl_img, lbl_nom):
-                w_sel.bind("<Button-1>", lambda e, i=idx_lista: self.cmb_prenda.current(i))
-
-            card.bind("<Enter>", lambda e, c=card: c.configure(highlightbackground=colores.ACCENT_PINK))
-            card.bind("<Leave>", lambda e, c=card: c.configure(highlightbackground=colores.BORDE_TARJETA))
+        self._programar_scrollregion()
 
     def _agregar_desde_tarjeta(self, indice: int):
         """Selecciona la prenda en el combo y ejecuta la acción intacta agregar()."""

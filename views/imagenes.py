@@ -205,8 +205,8 @@ def _archivo_imagen_prenda(prenda) -> str:
     return "polera_manga_corta.png"
 
 
-def cargar_imagen_prenda(prenda, ancho: int = 156, alto: int = 144, fondo_hex: str = "#FFFFFF"):
-    """Carga y cachea la fotografía de estudio de una prenda."""
+def cargar_imagen_prenda(prenda, ancho: int = 120, alto: int = 110, fondo_hex: str = "#FFFFFF"):
+    """Carga y cachea la fotografía de estudio en miniatura de una prenda."""
     archivo = _archivo_imagen_prenda(prenda)
     clave = ("prod", archivo, ancho, alto, fondo_hex)
     if clave in _CACHE_IMAGENES:
