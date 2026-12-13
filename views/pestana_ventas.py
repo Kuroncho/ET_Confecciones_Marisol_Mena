@@ -85,7 +85,7 @@ CATEGORIAS_TIENDA = [
 class PestanaVentas(tk.Frame):
     """Arma la vitrina de tienda y la pantalla de ventas manteniendo intactos los controladores."""
 
-    TAMANO_PAGINA = 15
+    TAMANO_PAGINA = 9
 
     def __init__(self, padre, controladores, empleado, var_busqueda=None, al_actualizar_carrito=None):
         super().__init__(padre, bg=colores.BG_VENTANA, padx=14, pady=10)
@@ -135,12 +135,17 @@ class PestanaVentas(tk.Frame):
 
         self._wheel_acumulado = 0
         self._wheel_pendiente = False
-
+        
+        
         def _aplicar_wheel():
             self._wheel_pendiente = False
             if self.canvas_vitrina.winfo_exists() and self._wheel_acumulado != 0:
-                self.canvas_vitrina.yview_scroll(self._wheel_acumulado, "units")
-                self._wheel_acumulado = 0
+                paso = max(-3, min(3, self._wheel_acumulado))
+                self.canvas_vitrina.yview_scroll(paso, "units")
+                self._wheel_acumulado -= paso
+                if self._wheel_acumulado != 0:
+                    self._wheel_pendiente = True
+                    self.after(16, _aplicar_wheel)
 
         def _on_wheel(event):
             if not self.canvas_vitrina.winfo_exists() or event.delta == 0:
@@ -334,7 +339,7 @@ class PestanaVentas(tk.Frame):
         self._banner_ref = cargar_banner(760, 200)
         if self._banner_ref:
             lbl_bg = tk.Label(banner, image=self._banner_ref, bg=colores.BG_BANNER, bd=0)
-            lbl_bg.place(relx=1.0, rely=0.5, anchor="e")
+            lbl_bg.pack(side="right", fill="y")
 
         overlay = tk.Frame(banner, bg=colores.BG_BANNER)
         overlay.place(x=28, y=20)
@@ -586,8 +591,8 @@ class PestanaVentas(tk.Frame):
             bg=colores.BG_TARJETA,
             padx=10,
             pady=8,
-            highlightbackground=colores.BORDE_TARJETA,
-            highlightthickness=1,
+            bd=1,
+            relief="solid",
         )
 
         img_box = tk.Frame(card, bg="#F6F4F5", height=118)
@@ -700,9 +705,6 @@ class PestanaVentas(tk.Frame):
                 "<Button-1>",
                 lambda e, s=slot: self.cmb_prenda.current(s["idx_lista"]) if s["idx_lista"] >= 0 else None,
             )
-
-        card.bind("<Enter>", lambda e, c=card: c.configure(highlightbackground=colores.ACCENT_PINK))
-        card.bind("<Leave>", lambda e, c=card: c.configure(highlightbackground=colores.BORDE_TARJETA))
 
         return slot
 
