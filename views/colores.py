@@ -53,3 +53,21 @@ BG_TOTAL_DESTACADO = "#E5DFED" # Lavanda pastel tenue para el bloque de total a 
 FG_TOTAL_DESTACADO = "#22182B" # Ciruela medianoche para el monto destacado (13.0:1, AAA)
 BG_BADGE = "#DFD8E8"           # Pastilla lavanda suave para el usuario activo
 FG_BADGE = "#251B2E"           # Texto del badge de usuario (11.8:1, AAA)
+
+# Vitrina visual, banner promocional y tarjetas de categorías (pestana_ventas)
+BG_BANNER = "#F5CFDE"          # Rosa pastel del banner promocional
+FG_BANNER_TITULO = "#251B2E"   # Título del banner con contraste AAA
+FG_BANNER_TEXTO = "#3A343E"    # Texto descriptivo del banner
+ACCENT_PINK = "#C95B82"        # Rosa frambuesa suave para botones destacados y borde activo
+ACCENT_PINK_HOVER = "#B2486E"  # Tono hover del acento rosa
+ACCENT_PINK_SOFT = "#FCE8EF"   # Rosa pastel muy tenue para badges del carro
+BG_SECCION_PRODUCTOS = "#FAF8F5"  # Fondo crema cálido para la grilla de productos
+BG_PANEL_SUAVE = "#ECE8E3"     # Fondo suave para botones deshabilitados ("Agotado")
+
+# Fondos pasteles de categorías en la vitrina
+CAT_LAVANDA = "#E8E2F7"
+CAT_CELESTE = "#D9ECFA"
+CAT_MENTA = "#D8EFE2"
+CAT_DURAZNO = "#FDE5D7"
+CAT_CORAL = "#FADCE4"
+CAT_AQUA = "#D7F0EE"

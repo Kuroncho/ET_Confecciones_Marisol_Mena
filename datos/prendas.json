@@ -1,60 +1,2632 @@
 [
   {
-    "tipo": "Térmica",
-    "codigo": "TER-001",
-    "nombre": "Beatle",
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-BLA-2",
+    "nombre": "Body blanco",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-BLA-4",
+    "nombre": "Body blanco",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-NEG-2",
+    "nombre": "Body negro",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-NEG-4",
+    "nombre": "Body negro",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-GRI-2",
+    "nombre": "Body gris",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-GRI-4",
+    "nombre": "Body gris",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-ROJ-2",
+    "nombre": "Body rojo",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-ROJ-4",
+    "nombre": "Body rojo",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-AZU-2",
+    "nombre": "Body azul",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-AZU-4",
+    "nombre": "Body azul",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-AZR-2",
+    "nombre": "Body azul rey",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-AZR-4",
+    "nombre": "Body azul rey",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-VER-2",
+    "nombre": "Body verde",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-VER-4",
+    "nombre": "Body verde",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-AMA-2",
+    "nombre": "Body amarillo",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "BOD-AMA-4",
+    "nombre": "Body amarillo",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Ceñido"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-2",
+    "nombre": "Camiseta blanco",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-2",
+    "nombre": "Camiseta negro",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-2",
+    "nombre": "Camiseta gris",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-ROJ-2",
+    "nombre": "Camiseta rojo",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZU-2",
+    "nombre": "Camiseta azul",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZR-2",
+    "nombre": "Camiseta azul rey",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-VER-2",
+    "nombre": "Camiseta verde",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AMA-2",
+    "nombre": "Camiseta amarillo",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-4",
+    "nombre": "Camiseta blanco",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-4",
+    "nombre": "Camiseta negro",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-4",
+    "nombre": "Camiseta gris",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-ROJ-4",
+    "nombre": "Camiseta rojo",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZU-4",
+    "nombre": "Camiseta azul",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZR-4",
+    "nombre": "Camiseta azul rey",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-VER-4",
+    "nombre": "Camiseta verde",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AMA-4",
+    "nombre": "Camiseta amarillo",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-6",
+    "nombre": "Camiseta blanco",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-6",
+    "nombre": "Camiseta negro",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-6",
+    "nombre": "Camiseta gris",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-ROJ-6",
+    "nombre": "Camiseta rojo",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZU-6",
+    "nombre": "Camiseta azul",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZR-6",
+    "nombre": "Camiseta azul rey",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-VER-6",
+    "nombre": "Camiseta verde",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AMA-6",
+    "nombre": "Camiseta amarillo",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-8",
+    "nombre": "Camiseta blanco",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-8",
+    "nombre": "Camiseta negro",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-8",
+    "nombre": "Camiseta gris",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-ROJ-8",
+    "nombre": "Camiseta rojo",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZU-8",
+    "nombre": "Camiseta azul",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZR-8",
+    "nombre": "Camiseta azul rey",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-VER-8",
+    "nombre": "Camiseta verde",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AMA-8",
+    "nombre": "Camiseta amarillo",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-10",
+    "nombre": "Camiseta blanco",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-10",
+    "nombre": "Camiseta negro",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-10",
+    "nombre": "Camiseta gris",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-ROJ-10",
+    "nombre": "Camiseta rojo",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZU-10",
+    "nombre": "Camiseta azul",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZR-10",
+    "nombre": "Camiseta azul rey",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-VER-10",
+    "nombre": "Camiseta verde",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AMA-10",
+    "nombre": "Camiseta amarillo",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-12",
+    "nombre": "Camiseta blanco",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-12",
+    "nombre": "Camiseta negro",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-12",
+    "nombre": "Camiseta gris",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-ROJ-12",
+    "nombre": "Camiseta rojo",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZU-12",
+    "nombre": "Camiseta azul",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZR-12",
+    "nombre": "Camiseta azul rey",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-VER-12",
+    "nombre": "Camiseta verde",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AMA-12",
+    "nombre": "Camiseta amarillo",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-14",
+    "nombre": "Camiseta blanco",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-14",
+    "nombre": "Camiseta negro",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-14",
+    "nombre": "Camiseta gris",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-ROJ-14",
+    "nombre": "Camiseta rojo",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZU-14",
+    "nombre": "Camiseta azul",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AZR-14",
+    "nombre": "Camiseta azul rey",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-VER-14",
+    "nombre": "Camiseta verde",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-AMA-14",
+    "nombre": "Camiseta amarillo",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-S",
+    "nombre": "Camiseta blanco",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-S",
+    "nombre": "Camiseta negro",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-S",
+    "nombre": "Camiseta gris",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-M",
+    "nombre": "Camiseta blanco",
     "talla": "M",
-    "precio_base": 12000,
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-M",
+    "nombre": "Camiseta negro",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-M",
+    "nombre": "Camiseta gris",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-BLA-L",
+    "nombre": "Camiseta blanco",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-NEG-L",
+    "nombre": "Camiseta negro",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAM-GRI-L",
+    "nombre": "Camiseta gris",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Angosto",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-2",
+    "nombre": "Beatle blanco",
+    "talla": "2",
+    "precio_base": 1739,
     "stock": 10,
     "tipo_cuello": "Tortuga",
     "nivel_termico": "Alto"
   },
   {
     "tipo": "Térmica",
-    "codigo": "TER-002",
-    "nombre": "Camiseta de invierno",
+    "codigo": "BEA-BLA-4",
+    "nombre": "Beatle blanco",
+    "talla": "4",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-6",
+    "nombre": "Beatle blanco",
+    "talla": "6",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-8",
+    "nombre": "Beatle blanco",
+    "talla": "8",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-10",
+    "nombre": "Beatle blanco",
+    "talla": "10",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-12",
+    "nombre": "Beatle blanco",
+    "talla": "12",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-14",
+    "nombre": "Beatle blanco",
+    "talla": "14",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-S",
+    "nombre": "Beatle blanco",
+    "talla": "S",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-M",
+    "nombre": "Beatle blanco",
+    "talla": "M",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-BLA-L",
+    "nombre": "Beatle blanco",
     "talla": "L",
-    "precio_base": 10000,
-    "stock": 8,
-    "tipo_cuello": "Redondo",
-    "nivel_termico": "Medio"
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-2",
+    "nombre": "Beatle negro",
+    "talla": "2",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-4",
+    "nombre": "Beatle negro",
+    "talla": "4",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-6",
+    "nombre": "Beatle negro",
+    "talla": "6",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-8",
+    "nombre": "Beatle negro",
+    "talla": "8",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-10",
+    "nombre": "Beatle negro",
+    "talla": "10",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-12",
+    "nombre": "Beatle negro",
+    "talla": "12",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-14",
+    "nombre": "Beatle negro",
+    "talla": "14",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-S",
+    "nombre": "Beatle negro",
+    "talla": "S",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-M",
+    "nombre": "Beatle negro",
+    "talla": "M",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-NEG-L",
+    "nombre": "Beatle negro",
+    "talla": "L",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-2",
+    "nombre": "Beatle gris",
+    "talla": "2",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-4",
+    "nombre": "Beatle gris",
+    "talla": "4",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-6",
+    "nombre": "Beatle gris",
+    "talla": "6",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-8",
+    "nombre": "Beatle gris",
+    "talla": "8",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-10",
+    "nombre": "Beatle gris",
+    "talla": "10",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-12",
+    "nombre": "Beatle gris",
+    "talla": "12",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-14",
+    "nombre": "Beatle gris",
+    "talla": "14",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-S",
+    "nombre": "Beatle gris",
+    "talla": "S",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-M",
+    "nombre": "Beatle gris",
+    "talla": "M",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-GRI-L",
+    "nombre": "Beatle gris",
+    "talla": "L",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-2",
+    "nombre": "Beatle rojo",
+    "talla": "2",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-4",
+    "nombre": "Beatle rojo",
+    "talla": "4",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-6",
+    "nombre": "Beatle rojo",
+    "talla": "6",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-8",
+    "nombre": "Beatle rojo",
+    "talla": "8",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-10",
+    "nombre": "Beatle rojo",
+    "talla": "10",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-12",
+    "nombre": "Beatle rojo",
+    "talla": "12",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-14",
+    "nombre": "Beatle rojo",
+    "talla": "14",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-S",
+    "nombre": "Beatle rojo",
+    "talla": "S",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-M",
+    "nombre": "Beatle rojo",
+    "talla": "M",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-ROJ-L",
+    "nombre": "Beatle rojo",
+    "talla": "L",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-2",
+    "nombre": "Beatle azul",
+    "talla": "2",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-4",
+    "nombre": "Beatle azul",
+    "talla": "4",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-6",
+    "nombre": "Beatle azul",
+    "talla": "6",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-8",
+    "nombre": "Beatle azul",
+    "talla": "8",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-10",
+    "nombre": "Beatle azul",
+    "talla": "10",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-12",
+    "nombre": "Beatle azul",
+    "talla": "12",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-14",
+    "nombre": "Beatle azul",
+    "talla": "14",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-S",
+    "nombre": "Beatle azul",
+    "talla": "S",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-M",
+    "nombre": "Beatle azul",
+    "talla": "M",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZU-L",
+    "nombre": "Beatle azul",
+    "talla": "L",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-2",
+    "nombre": "Beatle azul rey",
+    "talla": "2",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-4",
+    "nombre": "Beatle azul rey",
+    "talla": "4",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-6",
+    "nombre": "Beatle azul rey",
+    "talla": "6",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-8",
+    "nombre": "Beatle azul rey",
+    "talla": "8",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-10",
+    "nombre": "Beatle azul rey",
+    "talla": "10",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-12",
+    "nombre": "Beatle azul rey",
+    "talla": "12",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-14",
+    "nombre": "Beatle azul rey",
+    "talla": "14",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-S",
+    "nombre": "Beatle azul rey",
+    "talla": "S",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-M",
+    "nombre": "Beatle azul rey",
+    "talla": "M",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AZR-L",
+    "nombre": "Beatle azul rey",
+    "talla": "L",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-2",
+    "nombre": "Beatle verde",
+    "talla": "2",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-4",
+    "nombre": "Beatle verde",
+    "talla": "4",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-6",
+    "nombre": "Beatle verde",
+    "talla": "6",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-8",
+    "nombre": "Beatle verde",
+    "talla": "8",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-10",
+    "nombre": "Beatle verde",
+    "talla": "10",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-12",
+    "nombre": "Beatle verde",
+    "talla": "12",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-14",
+    "nombre": "Beatle verde",
+    "talla": "14",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-S",
+    "nombre": "Beatle verde",
+    "talla": "S",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-M",
+    "nombre": "Beatle verde",
+    "talla": "M",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-VER-L",
+    "nombre": "Beatle verde",
+    "talla": "L",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-2",
+    "nombre": "Beatle amarillo",
+    "talla": "2",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-4",
+    "nombre": "Beatle amarillo",
+    "talla": "4",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-6",
+    "nombre": "Beatle amarillo",
+    "talla": "6",
+    "precio_base": 1739,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-8",
+    "nombre": "Beatle amarillo",
+    "talla": "8",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-10",
+    "nombre": "Beatle amarillo",
+    "talla": "10",
+    "precio_base": 2609,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-12",
+    "nombre": "Beatle amarillo",
+    "talla": "12",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-14",
+    "nombre": "Beatle amarillo",
+    "talla": "14",
+    "precio_base": 3478,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-S",
+    "nombre": "Beatle amarillo",
+    "talla": "S",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-M",
+    "nombre": "Beatle amarillo",
+    "talla": "M",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
+  },
+  {
+    "tipo": "Térmica",
+    "codigo": "BEA-AMA-L",
+    "nombre": "Beatle amarillo",
+    "talla": "L",
+    "precio_base": 5217,
+    "stock": 10,
+    "tipo_cuello": "Tortuga",
+    "nivel_termico": "Alto"
   },
   {
     "tipo": "Estándar",
-    "codigo": "EST-001",
-    "nombre": "Polera básica",
-    "talla": "S",
-    "precio_base": 5000,
-    "stock": 20,
+    "codigo": "POL-BLA-2",
+    "nombre": "Polera manga corta blanco",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
     "tipo_manga": "Corta"
   },
   {
     "tipo": "Estándar",
-    "codigo": "EST-002",
-    "nombre": "Polera básica",
+    "codigo": "POL-BLA-4",
+    "nombre": "Polera manga corta blanco",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-BLA-6",
+    "nombre": "Polera manga corta blanco",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-BLA-8",
+    "nombre": "Polera manga corta blanco",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-BLA-10",
+    "nombre": "Polera manga corta blanco",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-BLA-12",
+    "nombre": "Polera manga corta blanco",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-BLA-14",
+    "nombre": "Polera manga corta blanco",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-BLA-S",
+    "nombre": "Polera manga corta blanco",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-BLA-M",
+    "nombre": "Polera manga corta blanco",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-BLA-L",
+    "nombre": "Polera manga corta blanco",
     "talla": "L",
     "precio_base": 6000,
-    "stock": 15,
-    "tipo_manga": "Larga"
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-2",
+    "nombre": "Polera manga corta negro",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-4",
+    "nombre": "Polera manga corta negro",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-6",
+    "nombre": "Polera manga corta negro",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-8",
+    "nombre": "Polera manga corta negro",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-10",
+    "nombre": "Polera manga corta negro",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-12",
+    "nombre": "Polera manga corta negro",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-14",
+    "nombre": "Polera manga corta negro",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-S",
+    "nombre": "Polera manga corta negro",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-M",
+    "nombre": "Polera manga corta negro",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-NEG-L",
+    "nombre": "Polera manga corta negro",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-2",
+    "nombre": "Polera manga corta gris",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-4",
+    "nombre": "Polera manga corta gris",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-6",
+    "nombre": "Polera manga corta gris",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-8",
+    "nombre": "Polera manga corta gris",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-10",
+    "nombre": "Polera manga corta gris",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-12",
+    "nombre": "Polera manga corta gris",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-14",
+    "nombre": "Polera manga corta gris",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-S",
+    "nombre": "Polera manga corta gris",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-M",
+    "nombre": "Polera manga corta gris",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-GRI-L",
+    "nombre": "Polera manga corta gris",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-2",
+    "nombre": "Polera manga corta rojo",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-4",
+    "nombre": "Polera manga corta rojo",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-6",
+    "nombre": "Polera manga corta rojo",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-8",
+    "nombre": "Polera manga corta rojo",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-10",
+    "nombre": "Polera manga corta rojo",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-12",
+    "nombre": "Polera manga corta rojo",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-14",
+    "nombre": "Polera manga corta rojo",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-S",
+    "nombre": "Polera manga corta rojo",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-M",
+    "nombre": "Polera manga corta rojo",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-ROJ-L",
+    "nombre": "Polera manga corta rojo",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-2",
+    "nombre": "Polera manga corta azul",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-4",
+    "nombre": "Polera manga corta azul",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-6",
+    "nombre": "Polera manga corta azul",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-8",
+    "nombre": "Polera manga corta azul",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-10",
+    "nombre": "Polera manga corta azul",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-12",
+    "nombre": "Polera manga corta azul",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-14",
+    "nombre": "Polera manga corta azul",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-S",
+    "nombre": "Polera manga corta azul",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-M",
+    "nombre": "Polera manga corta azul",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZU-L",
+    "nombre": "Polera manga corta azul",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-2",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-4",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-6",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-8",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-10",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-12",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-14",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-S",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-M",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AZR-L",
+    "nombre": "Polera manga corta azul rey",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-2",
+    "nombre": "Polera manga corta verde",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-4",
+    "nombre": "Polera manga corta verde",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-6",
+    "nombre": "Polera manga corta verde",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-8",
+    "nombre": "Polera manga corta verde",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-10",
+    "nombre": "Polera manga corta verde",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-12",
+    "nombre": "Polera manga corta verde",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-14",
+    "nombre": "Polera manga corta verde",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-S",
+    "nombre": "Polera manga corta verde",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-M",
+    "nombre": "Polera manga corta verde",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-VER-L",
+    "nombre": "Polera manga corta verde",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-2",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-4",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-6",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-8",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-10",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-12",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-14",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-S",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-M",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
+  },
+  {
+    "tipo": "Estándar",
+    "codigo": "POL-AMA-L",
+    "nombre": "Polera manga corta amarillo",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_manga": "Corta"
   },
   {
     "tipo": "Ropa Interior",
-    "codigo": "INT-001",
-    "nombre": "Calzoncillo largo",
-    "talla": "M",
-    "precio_base": 8000,
-    "stock": 12,
+    "codigo": "CAL-GRI-2",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
     "tipo_elastico": "Ancho",
     "ajuste": "Regular"
   },
   {
     "tipo": "Ropa Interior",
-    "codigo": "INT-002",
-    "nombre": "Calzoncillo largo",
-    "talla": "XXL",
-    "precio_base": 8000,
-    "stock": 2,
+    "codigo": "CAL-GRI-4",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
     "tipo_elastico": "Ancho",
-    "ajuste": "Ceñido"
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-GRI-6",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-GRI-8",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-GRI-10",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-GRI-12",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-GRI-14",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-GRI-S",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-GRI-M",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-GRI-L",
+    "nombre": "Calzoncillo largo gris",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-2",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-4",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-6",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-8",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-10",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-12",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-14",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-S",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-M",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-BLA-L",
+    "nombre": "Calzoncillo largo blanco",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-2",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "2",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-4",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "4",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-6",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "6",
+    "precio_base": 2000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-8",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "8",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-10",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "10",
+    "precio_base": 3000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-12",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "12",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-14",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "14",
+    "precio_base": 4000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-S",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "S",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-M",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "M",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
+  },
+  {
+    "tipo": "Ropa Interior",
+    "codigo": "CAL-NEG-L",
+    "nombre": "Calzoncillo largo negro",
+    "talla": "L",
+    "precio_base": 6000,
+    "stock": 10,
+    "tipo_elastico": "Ancho",
+    "ajuste": "Regular"
   }
 ]

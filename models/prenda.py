@@ -13,7 +13,7 @@ from .excepciones import SinStockException
 from .validaciones import validar_entero
 
 # Una lista ([ ]) con las tallas permitidas. Es la única fuente de verdad: el formulario y las validaciones la usan.
-TALLAS = ["S", "M", "L", "XL", "XXL"]
+TALLAS = ["2", "4", "6", "8", "10", "12", "14", "S", "M", "L", "XL", "XXL"]
 
 
 # Función auxiliar (el guion bajo indica que es de uso interno de este archivo).

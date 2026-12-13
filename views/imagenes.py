@@ -152,32 +152,56 @@ def obtener_categoria_visual(prenda) -> str:
     return "Poleras manga corta"
 
 
+def _color_de_nombre(nombre: str) -> str | None:
+    """Detecta el color presente en el nombre de la prenda (prioriza 'azul rey' antes de 'azul')."""
+    colores_clave = [
+        ("azul rey", "azul_rey"),
+        ("blanco", "blanco"),
+        ("blanca", "blanco"),
+        ("negro", "negro"),
+        ("negra", "negro"),
+        ("gris", "gris"),
+        ("rojo", "rojo"),
+        ("roja", "rojo"),
+        ("azul", "azul"),
+        ("verde", "verde"),
+        ("amarillo", "amarillo"),
+        ("amarilla", "amarillo"),
+        ("rosa", "rosa"),
+    ]
+    for palabra, clave in colores_clave:
+        if palabra in nombre:
+            return clave
+    return None
+
+
 def _archivo_imagen_prenda(prenda) -> str:
     """Determina el archivo de producto acorde a la prenda."""
     cat = obtener_categoria_visual(prenda)
     nombre = getattr(prenda, "nombre", "").lower()
+    color = _color_de_nombre(nombre)
 
     if cat == "Primera capa térmica de algodón":
+        if "beatle" in nombre and color in {"blanco", "negro", "gris", "rojo", "azul", "azul_rey", "verde", "amarillo"}:
+            return f"beatle_{color}.png"
         return "primera_capa_gris.png" if "gris" in nombre or "beatle" in nombre else "primera_capa.png"
     if cat == "Camisetas":
-        if "blanca" in nombre or "blanco" in nombre:
-            return "camiseta_blanco.png"
-        if "negra" in nombre or "negro" in nombre:
-            return "camiseta_negro.png"
+        if color in {"blanco", "negro", "gris", "rojo", "azul", "azul_rey", "verde", "amarillo"}:
+            return f"camiseta_{color}.png"
         return "camiseta.png"
     if cat == "Bodies":
-        return "body_blanco.png" if "blanco" in nombre else "body.png"
+        if color in {"blanco", "negro", "gris", "rojo", "azul", "azul_rey", "verde", "amarillo"}:
+            return f"body_{color}.png"
+        return "body.png"
     if cat == "Calzoncillos largos":
+        if color in {"blanco", "negro", "gris", "azul"}:
+            return f"calzoncillo_{color}.png"
         return "calzoncillo_azul.png" if "ceñido" in (prenda.detalle().lower() if hasattr(prenda, "detalle") else "") else "calzoncillo_largo.png"
     if cat == "Calzas de licra":
         return "calza_negro.png" if "negra" in nombre or "negro" in nombre else "calza_licra.png"
     # Poleras manga corta
-    if "rosa" in nombre:
-        return "polera_rosa.png"
-    if "negra" in nombre or "negro" in nombre:
-        return "polera_negro.png"
-    if "roja" in nombre or "rojo" in nombre:
-        return "polera_rojo.png"
+    if color in {"blanco", "negro", "gris", "rojo", "azul", "azul_rey", "verde", "amarillo", "rosa"}:
+        return f"polera_{color}.png"
     return "polera_manga_corta.png"
 
 
