@@ -85,7 +85,7 @@ CATEGORIAS_TIENDA = [
 class PestanaVentas(tk.Frame):
     """Arma la vitrina de tienda y la pantalla de ventas manteniendo intactos los controladores."""
 
-    TAMANO_PAGINA = 24
+    TAMANO_PAGINA = 15
 
     def __init__(self, padre, controladores, empleado, var_busqueda=None, al_actualizar_carrito=None):
         super().__init__(padre, bg=colores.BG_VENTANA, padx=14, pady=10)
@@ -120,7 +120,7 @@ class PestanaVentas(tk.Frame):
             bg=colores.BG_VENTANA,
             highlightthickness=0,
             bd=0,
-            yscrollincrement=4,
+            yscrollincrement=20,
         )
         self.scroll_v = ttk.Scrollbar(izquierda_wrap, orient="vertical", command=self.canvas_vitrina.yview)
         self.canvas_vitrina.configure(yscrollcommand=self._al_desplazar)
@@ -133,16 +133,25 @@ class PestanaVentas(tk.Frame):
         self.frame_vitrina.bind("<Configure>", lambda e: self._programar_scrollregion())
         self.canvas_vitrina.bind("<Configure>", self._al_redimensionar_canvas)
 
+        self._wheel_acumulado = 0
+        self._wheel_pendiente = False
+
+        def _aplicar_wheel():
+            self._wheel_pendiente = False
+            if self.canvas_vitrina.winfo_exists() and self._wheel_acumulado != 0:
+                self.canvas_vitrina.yview_scroll(self._wheel_acumulado, "units")
+                self._wheel_acumulado = 0
+
         def _on_wheel(event):
-            if not self.canvas_vitrina.winfo_exists():
+            if not self.canvas_vitrina.winfo_exists() or event.delta == 0:
                 return
-            delta = event.delta
-            if delta == 0:
-                return
-            pasos = int(round(-delta / 12))
+            pasos = int(round(-event.delta / 40))
             if pasos == 0:
-                pasos = -1 if delta > 0 else 1
-            self.canvas_vitrina.yview_scroll(pasos, "units")
+                pasos = -1 if event.delta > 0 else 1
+            self._wheel_acumulado += pasos
+            if not self._wheel_pendiente:
+                self._wheel_pendiente = True
+                self.after(12, _aplicar_wheel)
 
         self.canvas_vitrina.bind("<Enter>", lambda e: self.canvas_vitrina.bind_all("<MouseWheel>", _on_wheel))
         self.canvas_vitrina.bind("<Leave>", lambda e: self.canvas_vitrina.unbind_all("<MouseWheel>"))
@@ -284,17 +293,7 @@ class PestanaVentas(tk.Frame):
     def _al_desplazar(self, primero, ultimo):
         """Actualiza la barra de desplazamiento y carga el siguiente bloque al acercarse al final."""
         self.scroll_v.set(primero, ultimo)
-        try:
-            if (
-                float(primero) > 0.0
-                and float(ultimo) >= 0.88
-                and self._limite_mostrado < len(self._filtradas_actuales)
-                and not self._carga_pendiente
-            ):
-                self._carga_pendiente = True
-                self.after_idle(self._cargar_mas_prendas)
-        except ValueError:
-            pass
+        
 
     def _cargar_mas_prendas(self):
         """Incrementa el límite visible en bloques de TAMANO_PAGINA sin recrear tarjetas existentes."""
