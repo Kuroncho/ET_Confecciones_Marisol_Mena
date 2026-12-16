@@ -106,7 +106,7 @@ Ejemplo: al presionar "Cobrar y emitir boleta" la vista llama a `ControladorVent
 
 El caso de estudio pide estas reglas, pero no indica los porcentajes ni los umbrales: los valores de esta tabla son provisionales y falta confirmarlos.
 
-**Bloqueo por intentos fallidos:** si un usuario falla la clave 5 veces seguidas, su cuenta se bloquea 10 minutos. Mientras está bloqueada, el inicio de sesión se rechaza aunque la clave sea correcta, y el mensaje indica cuántos minutos faltan. Un inicio de sesión correcto reinicia el contador. El estado se guarda solo en memoria, por lo que al cerrar la aplicación se pierde.
+**Bloqueo por intentos fallidos:** si un usuario falla la clave 5 veces seguidas, su cuenta se bloquea 10 minutos. Antes de eso, cada clave incorrecta avisa cuántos intentos quedan. Mientras está bloqueada, el inicio de sesión se rechaza aunque la clave sea correcta, y el mensaje indica cuántos minutos faltan. Un inicio de sesión correcto reinicia el contador. Con MySQL, el estado se guarda en la tabla `intentos_login`, así que el bloqueo sigue vigente aunque se cierre la aplicación (HU16).
 
 **Resumen por WhatsApp (HU09):** la ventana de la boleta tiene el botón "Enviar resumen por WhatsApp", que abre `https://wa.me/<número>?text=<mensaje>` en el navegador con el folio, las prendas, el total con IVA y el medio de pago. El número de la tienda es la constante `NUMERO_WHATSAPP_TIENDA` en `views/texto_boleta.py` y es **provisional**: hay que reemplazarlo por el número real.
 

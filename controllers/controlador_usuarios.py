@@ -62,7 +62,12 @@ class ControladorUsuarios:
                 self._almacen.guardar_intentos(nombre, estado)
                 raise ValueError(self._mensaje_bloqueo(MINUTOS_BLOQUEO * 60))
             self._almacen.guardar_intentos(nombre, estado)
-            raise ValueError("Usuario o clave incorrectos.")
+            # Se avisa cuántos intentos quedan, para que el bloqueo no tome por sorpresa a quien se equivoca.
+            restantes = MAX_INTENTOS - estado["fallidos"]
+            raise ValueError(
+                f"Usuario o clave incorrectos. Le quedan {restantes} intento(s) antes de que la cuenta "
+                f"se bloquee por {MINUTOS_BLOQUEO} minutos."
+            )
 
         # Inicio de sesión correcto: el contador de fallos vuelve a cero.
         if estado["fallidos"] != 0:

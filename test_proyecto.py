@@ -501,6 +501,23 @@ class TestBloqueoLogin(BaseTienda):
             self.ctrl.usuarios.iniciar_sesion("nadie", "lo_que_sea")
         self.assertIn(f"{MINUTOS_BLOQUEO} minuto", str(contexto.exception))
 
+    # Antes del bloqueo, cada fallo avisa cuántos intentos quedan, para que el bloqueo no sorprenda.
+    def test_fallo_avisa_intentos_restantes(self):
+        for restantes in range(MAX_INTENTOS - 1, 0, -1):
+            with self.assertRaises(ValueError) as contexto:
+                self.ctrl.usuarios.iniciar_sesion("carlos", "clave_mala")
+            mensaje = str(contexto.exception)
+            self.assertIn("Usuario o clave incorrectos", mensaje)
+            self.assertIn(f"Le quedan {restantes} intento", mensaje)
+            self.assertIn(f"{MINUTOS_BLOQUEO} minutos", mensaje)
+
+    def test_aviso_de_intentos_es_igual_para_usuario_inexistente(self):
+        with self.assertRaises(ValueError) as existente:
+            self.ctrl.usuarios.iniciar_sesion("carlos", "clave_mala")
+        with self.assertRaises(ValueError) as inexistente:
+            self.ctrl.usuarios.iniciar_sesion("nadie", "clave_mala")
+        self.assertEqual(str(existente.exception), str(inexistente.exception))
+
 
 # Pruebas del resumen de venta para WhatsApp (solo el texto y la dirección; no se abre ningún navegador).
 class TestResumenWhatsapp(BaseTienda):
