@@ -101,6 +101,14 @@ CREATE TABLE IF NOT EXISTS `intentos_login` (
 -- DATOS INICIALES DE PRUEBA (INSERT IGNORE para no duplicar si ya existen)
 -- =============================================================================
 
+-- Los RUT se guardan sin puntos (12345678-5), igual que en la aplicación. Versiones anteriores de este
+-- script los guardaban con puntos y dejaban clientes duplicados: aquí se borran esos duplicados y se
+-- corrigen los RUT con puntos que queden. Ninguna venta usa un RUT con puntos, porque la app no los genera.
+DELETE c FROM `clientes` c JOIN `clientes` n ON n.`rut` = REPLACE(c.`rut`, '.', '') WHERE c.`rut` LIKE '%.%';
+UPDATE IGNORE `clientes` SET `rut` = REPLACE(`rut`, '.', '') WHERE `rut` LIKE '%.%';
+DELETE u FROM `usuarios` u JOIN `usuarios` n ON n.`rut` = REPLACE(u.`rut`, '.', '') WHERE u.`rut` LIKE '%.%';
+UPDATE IGNORE `usuarios` SET `rut` = REPLACE(`rut`, '.', '') WHERE `rut` LIKE '%.%';
+
 -- Prendas iniciales del catálogo
 INSERT IGNORE INTO `prendas` (`codigo`, `tipo`, `nombre`, `talla`, `precio_base`, `stock`, `tipo_cuello`, `nivel_termico`, `tipo_manga`, `tipo_elastico`, `ajuste`) VALUES
 ('BOD-BLA-2', 'Ropa Interior', 'Body blanco', '2', 2000, 10, NULL, NULL, NULL, 'Angosto', 'Ceñido'),
@@ -377,15 +385,15 @@ INSERT IGNORE INTO `prendas` (`codigo`, `tipo`, `nombre`, `talla`, `precio_base`
 
 -- Clientes registrados iniciales
 INSERT IGNORE INTO `clientes` (`rut`, `nombre`, `telefono`, `correo`) VALUES
-('11.111.111-1', 'Juan Perez', '+56911223344', 'juan@correo.cl'),
-('22.222.222-2', 'Maria Gonzalez', '+56988776655', 'maria@correo.cl');
+('11111111-1', 'Juan Perez', '+56911223344', 'juan@correo.cl'),
+('22222222-2', 'Maria Gonzalez', '+56988776655', 'maria@correo.cl');
 
 -- Usuarios iniciales:
 -- marisol / admin123 (Administrador)  -> Hash SHA-256 de 'admin123'
 -- carlos / vende123  (Vendedor)       -> Hash SHA-256 de 'vende123'
 INSERT IGNORE INTO `usuarios` (`rut`, `usuario`, `nombre`, `rol`, `clave_hash`) VALUES
-('33.333.333-3', 'marisol', 'Marisol Mena', 'Administrador', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'),
-('44.444.444-4', 'carlos', 'Carlos Baeza', 'Vendedor', 'f6d4d5a9d18e52e519b7d8d2b270726b0147cb9e4722513fce01c6f49fc35ec1');
+('33333333-3', 'marisol', 'Marisol Mena', 'Administrador', '240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'),
+('44444444-4', 'carlos', 'Carlos Baeza', 'Vendedor', 'f6d4d5a9d18e52e519b7d8d2b270726b0147cb9e4722513fce01c6f49fc35ec1');
 
 -- =============================================================================
 -- CONSULTAS DE VERIFICACIÓN (Pruébalas en Workbench seleccionando y ejecutando)

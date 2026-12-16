@@ -567,6 +567,19 @@ class TestSeparacionMVC(unittest.TestCase):
         self.revisar("controllers", ["import views", "from views", "tkinter", "messagebox"])
 
 
+# El script de MySQL Workbench debe guardar los RUT con el mismo formato que usa la aplicación (12345678-5).
+# Si los guarda con puntos, la base queda con dos filas del mismo cliente y la pestaña Clientes falla.
+class TestScriptWorkbench(unittest.TestCase):
+    def test_ruts_del_script_estan_normalizados(self):
+        import re
+        sql = (Path(__file__).parent / "bd" / "workbench_setup.sql").read_text(encoding="utf-8")
+        inserciones = re.findall(r"INSERT IGNORE INTO `(?:clientes|usuarios)`.*?;", sql, flags=re.S)
+        ruts = [rut for bloque in inserciones for rut in re.findall(r"\('([0-9.]+-[0-9Kk])'", bloque)]
+        self.assertTrue(ruts)
+        for rut in ruts:
+            self.assertEqual(rut, validar_rut(rut))
+
+
 # Permite ejecutar las pruebas con 'py test_proyecto.py' además de 'py -m unittest'.
 if __name__ == "__main__":
     unittest.main()
