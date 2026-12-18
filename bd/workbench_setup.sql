@@ -104,10 +104,15 @@ CREATE TABLE IF NOT EXISTS `intentos_login` (
 -- Los RUT se guardan sin puntos (12345678-5), igual que en la aplicación. Versiones anteriores de este
 -- script los guardaban con puntos y dejaban clientes duplicados: aquí se borran esos duplicados y se
 -- corrigen los RUT con puntos que queden. Ninguna venta usa un RUT con puntos, porque la app no los genera.
+-- MySQL Workbench trae activado "Safe Updates", que rechaza estos UPDATE/DELETE (error 1175) porque su
+-- WHERE no usa una clave. Se desactiva solo para este bloque y luego se deja como estaba.
+SET @modo_seguro_anterior = @@SQL_SAFE_UPDATES;
+SET SQL_SAFE_UPDATES = 0;
 DELETE c FROM `clientes` c JOIN `clientes` n ON n.`rut` = REPLACE(c.`rut`, '.', '') WHERE c.`rut` LIKE '%.%';
 UPDATE IGNORE `clientes` SET `rut` = REPLACE(`rut`, '.', '') WHERE `rut` LIKE '%.%';
 DELETE u FROM `usuarios` u JOIN `usuarios` n ON n.`rut` = REPLACE(u.`rut`, '.', '') WHERE u.`rut` LIKE '%.%';
 UPDATE IGNORE `usuarios` SET `rut` = REPLACE(`rut`, '.', '') WHERE `rut` LIKE '%.%';
+SET SQL_SAFE_UPDATES = @modo_seguro_anterior;
 
 -- Prendas iniciales del catálogo
 INSERT IGNORE INTO `prendas` (`codigo`, `tipo`, `nombre`, `talla`, `precio_base`, `stock`, `tipo_cuello`, `nivel_termico`, `tipo_manga`, `tipo_elastico`, `ajuste`) VALUES
